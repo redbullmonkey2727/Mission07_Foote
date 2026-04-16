@@ -1,0 +1,98 @@
+@model Mission07_Foote.Models.Movie
+@{
+    ViewData["Title"] = "Add Movie";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="mb-4">Add a Movie</h1>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form asp-action="Add" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger d-none"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="CategoryId" class="form-label fw-semibold"></label>
+                        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+                            <option value="">-- Select a category --</option>
+                        </select>
+                        <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label fw-semibold"></label>
+                        <input asp-for="Title" class="form-control" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Year" class="form-label fw-semibold"></label>
+                        <input asp-for="Year" type="number" min="1888" max="2100" class="form-control" placeholder="e.g. 2010" />
+                        <div class="form-text">Must be 1888 or later (the year the first movie came out).</div>
+                        <span asp-validation-for="Year" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Director" class="form-label fw-semibold"></label>
+                        <input asp-for="Director" class="form-control" />
+                        <span asp-validation-for="Director" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Rating" class="form-label fw-semibold"></label>
+                        <input asp-for="Rating" class="form-control" placeholder="e.g. PG-13, R, TV-14" />
+                        <span asp-validation-for="Rating" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold d-block">Edited</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" asp-for="Edited" value="true" id="editedYes" />
+                            <label class="form-check-label" for="editedYes">Yes</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" asp-for="Edited" value="false" id="editedNo" checked />
+                            <label class="form-check-label" for="editedNo">No</label>
+                        </div>
+                        <span asp-validation-for="Edited" class="text-danger small d-block"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold d-block">Copied to Plex</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" asp-for="CopiedToPlex" value="true" id="plexYes" />
+                            <label class="form-check-label" for="plexYes">Yes</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" asp-for="CopiedToPlex" value="false" id="plexNo" checked />
+                            <label class="form-check-label" for="plexNo">No</label>
+                        </div>
+                        <span asp-validation-for="CopiedToPlex" class="text-danger small d-block"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="LentTo" class="form-label fw-semibold"></label>
+                        <input asp-for="LentTo" class="form-control" />
+                        <span asp-validation-for="LentTo" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Notes" class="form-label fw-semibold"></label>
+                        <input asp-for="Notes" maxlength="25" class="form-control" />
+                        <div class="form-text">Max 25 characters.</div>
+                        <span asp-validation-for="Notes" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-plus-lg"></i> Add to Collection
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

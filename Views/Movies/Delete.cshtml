@@ -1,0 +1,59 @@
+@model Mission07_Foote.Models.Movie
+@{
+    ViewData["Title"] = "Delete Movie";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="mb-4 text-danger">
+            <i class="bi bi-exclamation-triangle"></i> Delete Movie
+        </h1>
+
+        <div class="alert alert-warning">
+            Are you sure you want to remove this movie from Joel's collection?
+            <strong>This cannot be undone.</strong>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">Title</dt>
+                    <dd class="col-sm-9">@Model.Title</dd>
+
+                    <dt class="col-sm-3">Year</dt>
+                    <dd class="col-sm-9">@Model.Year</dd>
+
+                    <dt class="col-sm-3">Director</dt>
+                    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Director) ? "—" : Model.Director)</dd>
+
+                    <dt class="col-sm-3">Category</dt>
+                    <dd class="col-sm-9">@Model.Category?.CategoryName</dd>
+
+                    <dt class="col-sm-3">Rating</dt>
+                    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Rating) ? "—" : Model.Rating)</dd>
+
+                    <dt class="col-sm-3">Edited</dt>
+                    <dd class="col-sm-9">@(Model.Edited ? "Yes" : "No")</dd>
+
+                    <dt class="col-sm-3">Copied to Plex</dt>
+                    <dd class="col-sm-9">@(Model.CopiedToPlex ? "Yes" : "No")</dd>
+
+                    <dt class="col-sm-3">Lent To</dt>
+                    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.LentTo) ? "—" : Model.LentTo)</dd>
+
+                    <dt class="col-sm-3">Notes</dt>
+                    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Notes) ? "—" : Model.Notes)</dd>
+                </dl>
+            </div>
+        </div>
+
+        <form asp-action="Delete" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="MovieId" />
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Yes, Delete
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

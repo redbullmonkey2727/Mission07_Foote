@@ -1,0 +1,14 @@
+/* Small custom overlays on top of Bootstrap */
+
+.linked-photo {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.linked-photo:hover {
+    transform: scale(1.01);
+}
+
+/* Make validation summary visible only when it actually has errors */
+.alert.d-none:has(ul li) {
+    display: block !important;
+}

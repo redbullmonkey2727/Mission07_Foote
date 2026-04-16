@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+
+# Rider / Visual Studio
+.idea/
+.vs/
+*.user
+*.suo
+*.sln.iml
+
+# The DB file travels with the repo (it's the starting dataset Joel provided),
+# but ignore SQLite sidecar files created at runtime.
+*.sqlite-shm
+*.sqlite-wal
+
+# OS
+.DS_Store
+Thumbs.db
